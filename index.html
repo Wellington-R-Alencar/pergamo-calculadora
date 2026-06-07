@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora DIFAL / ICMS — Pérgamo Contábil</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Tabler Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+</head>
+<body>
+
+  <div class="wrap">
+    <div class="card">
+
+      <!-- Cabeçalho da marca -->
+      <div class="brand-bar">
+        <div class="brand-icon"><i class="ti ti-building-bank"></i></div>
+        <div>
+          <div class="brand-name">Pérgamo Contábil &amp; Assessoria</div>
+          <div class="brand-sub">Calculadora DIFAL / ICMS Interestadual</div>
+        </div>
+      </div>
+
+      <!-- Indicador de etapas -->
+      <div class="step-indicator">
+        <div class="step-dot active" id="dot1">1</div>
+        <div class="step-line"></div>
+        <span class="step-label">Seus dados</span>
+        <div class="step-line"></div>
+        <div class="step-dot" id="dot2">2</div>
+        <div class="step-line"></div>
+        <span class="step-label">Calcular</span>
+      </div>
+
+      <!-- ETAPA 1: Formulário de captura -->
+      <div id="form-section">
+        <h2>Acesse a calculadora</h2>
+        <p class="desc">Preencha seus dados para liberar o acesso gratuito à calculadora DIFAL/ICMS.</p>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nome completo</label>
+            <input type="text" id="nome" placeholder="Seu nome" />
+            <span class="error-msg" id="err-nome">Campo obrigatório</span>
+          </div>
+          <div class="form-group">
+            <label>E-mail</label>
+            <input type="email" id="email" placeholder="seu@email.com" />
+            <span class="error-msg" id="err-email">E-mail inválido</span>
+          </div>
+          <div class="form-group">
+            <label>Celular</label>
+            <input type="tel" id="cel" placeholder="(65) 99999-0000" maxlength="16" />
+            <span class="error-msg" id="err-cel">Campo obrigatório</span>
+          </div>
+          <div class="form-group">
+            <label>CPF</label>
+            <input type="text" id="cpf" placeholder="000.000.000-00" maxlength="14" />
+            <span class="error-msg" id="err-cpf">CPF inválido</span>
+          </div>
+          <div class="form-group full">
+            <label>CNPJ <span class="optional">(opcional)</span></label>
+            <input type="text" id="cnpj" placeholder="00.000.000/0000-00" maxlength="18" />
+          </div>
+        </div>
+
+        <button class="btn-gold" id="btn-acessar">
+          <i class="ti ti-calculator"></i>
+          Acessar a calculadora grátis
+        </button>
+      </div>
+
+      <!-- ETAPA 2: Calculadora -->
+      <div id="calc-section" class="hidden">
+
+        <div class="success-badge">
+          <i class="ti ti-circle-check"></i>
+          Acesso liberado! Bem-vindo à calculadora DIFAL/ICMS.
+        </div>
+
+        <div class="back-row">
+          <button class="btn-outline" id="btn-voltar">
+            <i class="ti ti-arrow-left"></i> Voltar
+          </button>
+        </div>
+
+        <h2>Calculadora DIFAL / ICMS</h2>
+        <p class="desc">Calcule o ICMS interestadual e o DIFAL da sua operação entre estados.</p>
+
+        <div class="calc-inputs">
+          <div class="form-group">
+            <label>Valor da operação (R$)</label>
+            <input type="number" id="valor" placeholder="10000" min="0" />
+          </div>
+          <div class="form-group">
+            <label>UF de origem</label>
+            <select id="uf_origem"></select>
+          </div>
+          <div class="form-group">
+            <label>UF de destino</label>
+            <select id="uf_destino"></select>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1.25rem;">
+          <label>Tipo de destinatário</label>
+          <select id="tipo">
+            <option value="pj">Pessoa jurídica — contribuinte ICMS (B2B)</option>
+            <option value="pf">Pessoa física / não contribuinte (B2C / e-commerce)</option>
+          </select>
+        </div>
+
+        <!-- Resultado -->
+        <div class="result-box hidden" id="result-box">
+          <div class="result-header">
+            <i class="ti ti-trending-up"></i>
+            <span id="result-title">Resultado</span>
+          </div>
+
+          <!-- Linha superior comum -->
+          <div class="result-grid-3">
+            <div class="result-item">
+              <label id="lbl-interno">ICMS interno origem</label>
+              <div class="val" id="res-interno">—</div>
+            </div>
+            <div class="result-item">
+              <label>Alíquota interestadual</label>
+              <div class="val highlight" id="res-aliq">—</div>
+            </div>
+            <div class="result-item">
+              <label>ICMS interestadual</label>
+              <div class="val" id="res-inter">—</div>
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <!-- Bloco B2B -->
+          <div id="bloco-pj">
+            <div class="result-grid-3">
+              <div class="result-item">
+                <label id="lbl-difal">DIFAL</label>
+                <div class="val red" id="res-difal">—</div>
+              </div>
+              <div class="result-item">
+                <label>ICMS total na operação</label>
+                <div class="val highlight" id="res-total">—</div>
+              </div>
+              <div class="result-item">
+                <label>Base de cálculo</label>
+                <div class="val" id="res-base">—</div>
+              </div>
+            </div>
+            <div class="alert alert-blue">
+              <i class="ti ti-info-circle"></i>
+              <span>O DIFAL nesta operação é de responsabilidade do <strong>comprador</strong> (destinatário). O vendedor recolhe apenas o ICMS interestadual.</span>
+            </div>
+          </div>
+
+          <!-- Bloco B2C -->
+          <div id="bloco-pf" class="hidden">
+            <div class="result-grid-2" style="margin-bottom: 1rem;">
+              <div class="result-item">
+                <label>DIFAL total a recolher</label>
+                <div class="val red" id="res-difal-pf">—</div>
+              </div>
+              <div class="result-item">
+                <label>ICMS total na operação</label>
+                <div class="val highlight" id="res-total-pf">—</div>
+              </div>
+            </div>
+
+            <div class="partilha-box">
+              <div class="partilha-title">
+                <i class="ti ti-arrows-split"></i> Partilha do DIFAL (EC 87/2015)
+              </div>
+              <div class="partilha-row">
+                <span>Parte do estado de origem</span>
+                <strong id="res-partilha-orig">—</strong>
+              </div>
+              <div class="partilha-row">
+                <span>Parte do estado de destino</span>
+                <strong id="res-partilha-dest">—</strong>
+              </div>
+              <div class="partilha-row gold">
+                <span>Percentual de partilha (destino)</span>
+                <strong id="res-pct-partilha">—</strong>
+              </div>
+            </div>
+
+            <div class="alert alert-gold">
+              <i class="ti ti-alert-triangle"></i>
+              <span>Venda para <strong>pessoa física / não contribuinte</strong>: o DIFAL é obrigação do <strong>vendedor</strong>. Recolha via GNRE antes da emissão da NF-e ou obtenha inscrição estadual no estado de destino.</span>
+            </div>
+          </div>
+        </div><!-- /result-box -->
+
+        <div class="footer-note">
+          <i class="ti ti-info-circle"></i>
+          Cálculo baseado nas alíquotas vigentes. Para operações com Simples Nacional, substituição tributária ou importação, consulte um contador.
+          <a href="https://pergamo.cnt.br" target="_blank">Pérgamo Contábil pode ajudar.</a>
+        </div>
+
+      </div><!-- /calc-section -->
+
+    </div><!-- /card -->
+  </div><!-- /wrap -->
+
+  <script src="js/dados.js"></script>
+  <script src="js/mascaras.js"></script>
+  <script src="js/calculo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
